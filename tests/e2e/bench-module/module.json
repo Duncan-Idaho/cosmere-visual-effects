@@ -1,0 +1,8 @@
+{
+  "id": "cve-banc",
+  "title": "Cosmere Visual Effects: module du banc",
+  "description": "Attente du repos et remise à zéro, pour le banc e2e seulement.",
+  "version": "1.0.0",
+  "compatibility": { "minimum": "13" },
+  "esmodules": ["bench.js"]
+}

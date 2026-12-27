@@ -67,10 +67,12 @@ npm run build      # le module, dans dist/
 npm run typecheck
 npm run lint       # npm run format pour corriger
 npm test
+npm run test:e2e   # banc en jeu (service de bancs du poste) ; E2E_GENERATION=14 pour Foundry 14
 ```
 
 - Vite, une entrée (`src/main.ts`) ; `dist/` est le dossier du module.
 - Tests Vitest dans `tests/**/*.test.ts` ; `tests/build.test.ts` construit le module et le charge avec une doublure.
 - Textes dans `lang/en.json` et `lang/fr.json`, mêmes clés, sous `CVE`.
 - « Ce jeton doit-il luire pour cet utilisateur ? » est une fonction pure, testée sans Foundry ; le dessin est à part.
+- Banc : `tests/e2e/`, kit copié tel quel (`tests/e2e/kit/BANCS.md`), module de banc `cve-banc`.
 - Un essai en jeu fait le geste réel (souris, dialogues), en MJ **et** en joueur, avec une capture du jeton.
