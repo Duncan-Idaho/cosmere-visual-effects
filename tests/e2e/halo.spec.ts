@@ -3,7 +3,7 @@ import type { Page } from '@playwright/test';
 import { expect, test } from './fixtures';
 import { marquer } from './kit/foundry.mjs';
 import { settled } from './foundry';
-import { WORLD } from './world';
+import { MODULE_ID, WORLD } from './world';
 
 const SHOTS = `test-results/halo/v${process.env.E2E_GENERATION ?? '13'}`;
 
@@ -64,16 +64,19 @@ test('il suit le jeton, chez le MJ et le joueur, et disparaît avec lui', async 
   await settled(gm.page, player.page);
   for (const { page } of [gm, player]) {
     expect(await halo(page)).toBeNull();
+    // Aucun halo ne reste sur un jeton qui n'est plus sur la scène.
     const orphans = await page.evaluate(
       () =>
-        canvas.tokens.objects.children.filter((t: any) => t.getChildByName('cve-halo')).length -
-        canvas.tokens.placeables.length,
+        canvas.tokens.objects.children.filter(
+          (t: any) => t.getChildByName('cve-halo') && !canvas.tokens.placeables.includes(t),
+        ).length,
     );
     expect(orphans).toBe(0);
   }
 });
 
-test('rien n’est écrit, et la scène n’est pas éclairée', async ({ gm, player }) => {
+test('rien n’est écrit, et la scène n’est pas éclairée', async ({ gm, player, reglages }) => {
+  await reglages.poser(`${MODULE_ID}.glowAdversaries`, true);
   for (const { page } of [gm, player]) {
     // Toute écriture d'un document passe par cette demande au serveur.
     await page.evaluate(() => {
@@ -202,19 +205,23 @@ test('captures : carte claire et carte sombre, bague, barres, marqueur de tour',
   }
 });
 
-test('coût avec vingt jetons qui luisent', async ({ gm, marque }) => {
+test('coût avec vingt jetons qui luisent', async ({ gm, marque, reglages }) => {
+  await reglages.poser(`${MODULE_ID}.glowAdversaries`, true);
   await gm.page.evaluate(
-    async (flags) => {
+    async ([name, flags]) => {
+      const actorId = game.actors.getName(name).id;
       const tokens = Array.from({ length: 18 }, (_, i) => ({
         name: `Figurant ${i}`,
         x: 300 + (i % 6) * 250,
         y: 100 + Math.floor(i / 6) * 150,
         texture: { src: 'icons/svg/mystery-man.svg' },
+        actorId,
+        actorLink: true,
         ...flags,
       }));
       await canvas.scene.createEmbeddedDocuments('Token', tokens);
     },
-    marquer({}, marque),
+    [WORLD.character, marquer({}, marque)] as const,
   );
   await expect
     .poll(() =>

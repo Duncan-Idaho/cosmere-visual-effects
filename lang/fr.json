@@ -1,5 +1,15 @@
 {
   "CVE": {
-    "Title": "Cosmere Visual Effects"
+    "Title": "Cosmere Visual Effects",
+    "Settings": {
+      "GlowCharacters": {
+        "Name": "Lueur des personnages joueurs",
+        "Hint": "Un halo entoure le jeton d’un personnage joueur dont l’investiture est au-dessus de 0."
+      },
+      "GlowAdversaries": {
+        "Name": "Lueur des adversaires",
+        "Hint": "Un halo entoure le jeton d’un adversaire dont l’investiture est au-dessus de 0. Les adversaires ont souvent leur investiture pleine d’office : la lueur dit aux joueurs qu’ils ont des pouvoirs."
+      }
+    }
   }
 }
