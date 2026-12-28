@@ -10,7 +10,7 @@
     },
     {
       "geste": "Regarder Aria de près, puis la déplacer à la souris",
-      "attendu": "La bague, les barres et le marqueur de tour restent lisibles ; le halo suit le jeton"
+      "attendu": "La bague et les barres restent lisibles ; le halo suit le jeton. Le marqueur de tour (le grand dé) cache une bonne partie du halo : dire si cela vous gêne"
     },
     {
       "geste": "Chez le MJ, clic droit sur « Nuit » dans la barre des scènes, puis « Activer »",

@@ -1,4 +1,4 @@
-/* global game, canvas, Actor, Scene, CONST */
+/* global game, Actor, Scene, CONST */
 // La scène de démonstration des captures du README et de la recette : un sol à moitié clair, à moitié sombre, et quatre
 // personnages fictifs, dessinés pour ce dépôt. Chargée dans la page du MJ par le banc et par la recette.
 const PATH = 'modules/cve-banc';
@@ -55,6 +55,5 @@ export async function showcase({ playerName, name = 'Jour', darkness = 0, actors
     }),
   );
   await scene.activate();
-  await canvas.draw(scene);
   return { scene, actors };
 }
