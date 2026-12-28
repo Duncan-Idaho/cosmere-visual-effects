@@ -8,13 +8,16 @@ export async function seedWorld(page: Page): Promise<void> {
     if (game.paused) game.togglePause(false, { broadcast: true });
     // Créé par la mise en place du kit.
     const player = game.users.getName(names.player);
+    // Investiture : 1 sur 3 (le maximum est saisi à la main).
+    const system = { resources: { inv: { value: 1, max: { override: 3, useOverride: true } } } };
     const character = await Actor.create({
+      system,
       name: names.character,
       type: 'character',
       ownership: { default: 0, [player.id]: CONST.DOCUMENT_OWNERSHIP_LEVELS.OWNER },
     });
     await player.update({ character: character.id });
-    const adversary = await Actor.create({ name: names.adversary, type: 'adversary' });
+    const adversary = await Actor.create({ name: names.adversary, type: 'adversary', system });
 
     const scene = await Scene.create({
       name: names.scene,
