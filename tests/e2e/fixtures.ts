@@ -8,6 +8,8 @@ interface Fixtures {
   gm: SessionBanc;
   /** L'utilisateur joueur, propriétaire du personnage. */
   player: SessionBanc;
+  /** L'autre joueur, qui n'est propriétaire d'aucun personnage préparé. */
+  witness: SessionBanc;
   checkErrors: void;
 }
 
@@ -38,6 +40,12 @@ export const test = kit.extend<Fixtures>({
     void gm;
     await open(joueur);
     await use(joueur);
+  },
+  witness: async ({ gm, ouvrirSession }, use) => {
+    void gm;
+    const session = await ouvrirSession(WORLD.witness);
+    await open(session);
+    await use(session);
   },
   // Après chaque essai, dans chaque session ouverte : aucune erreur de console ne vient de notre module.
   checkErrors: [
