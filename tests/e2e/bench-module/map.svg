@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="600" viewBox="0 0 1000 600">
+  <!-- Sol dessiné pour le README et la recette : une moitié claire, une moitié sombre. -->
+  <rect width="500" height="600" fill="#e9e2cf"/>
+  <rect x="500" width="500" height="600" fill="#22252e"/>
+  <path d="M40 60h90v50H40zM330 470h120v70H330zM180 40h60v40h-60z" fill="#d8cfb6"/>
+  <path d="M560 40h90v60h-90zM850 480h110v60H850zM700 520h60v40h-60z" fill="#2e323d"/>
+</svg>

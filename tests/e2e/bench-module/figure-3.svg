@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <!-- Figure fictive, dessinée pour le README et la recette : un disque opaque qui remplit la case. -->
+  <circle cx="128" cy="128" r="126" fill="#4a3b6b"/>
+  <circle cx="128" cy="98" r="54" fill="#c69276"/>
+  <path d="M40 218c10-50 50-62 88-62s78 12 88 62a126 126 0 0 1-176 0z" fill="#d9d4e7"/>
+</svg>

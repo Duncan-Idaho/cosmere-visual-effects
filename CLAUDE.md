@@ -78,5 +78,8 @@ npm run test:e2e   # banc en jeu (service de bancs du poste) ; E2E_GENERATION=14
 - Tests Vitest dans `tests/**/*.test.ts` ; `tests/build.test.ts` construit le module et le charge avec une doublure.
 - Textes dans `lang/en.json` et `lang/fr.json`, mêmes clés, sous `CVE`.
 - « Ce jeton doit-il luire pour cet utilisateur ? » est une fonction pure, testée sans Foundry ; le dessin est à part.
+- Captures du README (`docs/img/`) : `tests/e2e/readme.spec.ts`, avec les seules images dessinées pour ce dépôt
+  (`tests/e2e/bench-module/`), à recopier à la main depuis `test-results/readme/`.
+- Recette : `npm run build`, puis `node tests/e2e/recette.mjs tests/e2e/recette.json` (kit, `BANCS.md`, « Recette »).
 - Banc : `tests/e2e/`, kit copié tel quel (`tests/e2e/kit/BANCS.md`), module de banc `cve-banc`.
 - Un essai en jeu fait le geste réel (souris, dialogues), en MJ **et** en joueur, avec une capture du jeton.
