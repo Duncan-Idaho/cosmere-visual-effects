@@ -41,7 +41,9 @@ Lu dans le code, rien d'essayé.
   l'acteur : `isCharacter()` et `isAdversary()` (`src/system/documents/actor.ts`).
 - **Jeton** : `Token` est un conteneur PIXI ; son image (`mesh`) n'y est pas, elle est dans `canvas.primary`
   (`client/canvas/placeables/token.mjs`, `_draw`). Le marqueur de tour, lui, est un enfant du jeton placé en premier.
-  Un enfant du jeton passe-t-il devant ou derrière l'image ? À vérifier à l'écran, en 13 et en 14.
+  Vu à l'écran en 13 et 14 : un enfant placé avant `voidMesh` passe derrière l'image (ce maillage efface de l'interface
+  ce qu'elle couvre) et échappe à l'éclairage de la scène ; dans `canvas.primary`, il s'assombrit avec la scène. En 14,
+  le marqueur de tour a un `zIndex` de -∞ (`src/halo/draw.ts`).
 - **Halo et bague dynamique** : un jeton peut avoir une bague (`hasDynamicRing`) dont les couleurs servent déjà au système
   de Foundry ; ne pas la détourner.
 - **Voile** : `game.modules.get('cosmere-veiled-paths')?.api.isVeiledReader()` dit si l'utilisateur courant est un joueur
