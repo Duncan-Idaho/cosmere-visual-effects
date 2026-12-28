@@ -7,3 +7,6 @@ declare const Actor: any;
 declare const Scene: any;
 declare const Hooks: any;
 declare const CONFIG: any;
+declare const Combat: any;
+declare const PIXI: any;
+declare const foundry: any;

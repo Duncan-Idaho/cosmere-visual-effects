@@ -30,6 +30,7 @@ describe('module construit', () => {
 
     const hooks = new Map<string, () => void>();
     vi.stubGlobal('Hooks', {
+      on: () => 0,
       once: (name: string, callback: () => void) => hooks.set(name, callback),
     });
     await import(pathToFileURL(join(outDir, 'cosmere-visual-effects.js')).href);
