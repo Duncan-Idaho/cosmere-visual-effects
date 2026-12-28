@@ -21,6 +21,12 @@ describe('quand luire', () => {
     expect(shouldGlow(adversary, onlyAdversaries)).toBe(true);
   });
 
+  it('ne luit sur aucun jeton pour un joueur voilé', () => {
+    for (const type of ['character', 'adversary']) {
+      expect(shouldGlow({ type, investiture: 2 }, both, true)).toBe(false);
+    }
+  });
+
   it('ne luit pas sans acteur, sans investiture ou pour un autre type d’acteur', () => {
     expect(shouldGlow(null, both)).toBe(false);
     expect(shouldGlow(undefined, both)).toBe(false);

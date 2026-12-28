@@ -49,6 +49,8 @@ Lu dans le code, rien d'essayé.
 - **Voile** : `game.modules.get('cosmere-veiled-paths')?.api.isVeiledReader()` dit si l'utilisateur courant est un joueur
   voilé ; à appeler à partir de `ready`. La réponse change quand un voile bouge : redessiner sur `updateActor` quand le
   changement touche `flags.cosmere-veiled-paths` (README de ce module).
+- **Veiled Paths au banc** : sa release (version et somme dans `tests/e2e/veiled-paths.ts`) est liée dans l'instance sans
+  être activée ; seuls les essais du voile l'activent, puis le coupent.
 - Foundry 13 est la version de travail : pas d'AppV1 nouvelle, pas de jQuery, éléments DOM natifs.
 
 ## Contenu sous licence
