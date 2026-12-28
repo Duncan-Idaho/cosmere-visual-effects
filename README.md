@@ -6,17 +6,46 @@ powers look like, shown on their token.
 > [!WARNING]
 > **AI notice:** this module is written by an AI (Claude), under human direction.
 
-**Status:** in development, nothing to install yet.
+**Status:** first milestone (the glow) finished, waiting for its first release.
 
-## What it will do
+## The glow
 
-- **Glow:** a halo surrounds the token of a character as long as they hold Investiture, and goes out when it reaches 0.
-  It is only drawn: it sheds no light and does not change what anyone can see.
-- **Two world settings:** one for player characters, one for adversaries.
-- **Spoilers:** with [Cosmere Veiled Paths](https://github.com/Duncan-Idaho/cosmere-veiled-paths), a player whose
-  character does not know about Stormlight yet sees no halo at all.
+A halo surrounds the token of a character as long as they hold Investiture, and goes out when it reaches 0. It is only
+drawn: it sheds no light, does not change what anyone can see, and nothing is written to actors, tokens or scenes.
+
+![Four tokens on a light and a dark ground: those holding Investiture are surrounded by a blue halo](docs/img/halo-day.png)
+
+It stays visible at night, when the scene itself is dark:
+
+![The same tokens at night: the two halos stand out](docs/img/halo-night.png)
+
+## Settings
+
+Both are world settings, set by the GM in *Configure Settings → Cosmere Visual Effects*. They apply at once, without
+reloading.
+
+| Setting | Default | Effect |
+| --- | --- | --- |
+| Glow on player characters | on | Player characters with Investiture above 0 glow. |
+| Glow on adversaries | off | Adversaries with Investiture above 0 glow. |
+
+Adversaries often start with full Investiture: turning their glow on tells the players they have powers.
+
+## Spoilers
+
+With [Cosmere Veiled Paths](https://github.com/Duncan-Idaho/cosmere-veiled-paths), a player whose character does not
+know about Stormlight yet sees no halo at all, on any token. The GM and the other players still see them. That module is
+optional.
 
 Visible signs for conditions may come later.
+
+## Installation
+
+There is no release yet. Once there is one, install the module in Foundry from this manifest URL:
+
+```
+https://github.com/Duncan-Idaho/cosmere-visual-effects/releases/latest/download/module.json
+```
 
 ## About this module
 
