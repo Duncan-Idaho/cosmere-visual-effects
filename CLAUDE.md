@@ -60,8 +60,8 @@ code. Les bancs se servent de personnages fictifs.
 
 ## Connaissances nouvelles
 
-Ce qui servirait au-delà de ce module (Foundry, système, modules tiers) s'écrit dans une section « Pour le pilote » de
-l'état de l'issue en cours, ou d'une issue en `Backlog`.
+Ce qui servirait au-delà de ce module (Foundry, système, modules tiers) se fait savoir aussitôt par l'outil `remonter`
+du gouverneur (skill `remontee`) : un sujet par appel, compréhensible seul.
 
 ## Développement
 
