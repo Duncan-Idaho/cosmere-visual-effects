@@ -161,47 +161,32 @@ test('captures : carte claire et carte sombre, bague, barres, marqueur de tour',
       if (level) await level.update({ 'background.color': value });
       else await canvas.scene.update({ backgroundColor: value });
     }, color);
-  const background = await gm.page.evaluate(
-    () =>
-      (canvas.scene.levels?.contents[0]?.toObject().background.color ??
-        canvas.scene.toObject().backgroundColor) as string,
-  );
-  try {
-    for (const map of maps) {
-      await paint(map.color);
-      await gm.page.evaluate(async (darkness) => {
-        await canvas.scene.update({
-          'environment.darknessLevel': darkness,
-          'environment.globalLight.enabled': false,
-        });
-      }, map.darkness);
-      for (const [who, { page }] of Object.entries({ mj: gm, joueur: player })) {
-        await settled(gm.page, player.page);
-        await page.waitForFunction(() => canvas.ready === true);
-        // Le marqueur de tour est là, et le halo dessous.
-        await page.waitForFunction(
-          (name) => !!canvas.tokens.placeables.find((t: any) => t.name === name).turnMarker,
-          WORLD.character,
-        );
-        await expect.poll(() => halo(page)).toMatchObject({ under: true });
-        const clip = await page.evaluate(async () => {
-          // Deux images : le dessin du changement est à l'écran.
-          await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
-          const scale = canvas.stage.scale.x;
-          const from = canvas.stage.toGlobal(new PIXI.Point(620, 420));
-          return { x: from.x, y: from.y, width: 760 * scale, height: 260 * scale };
-        });
-        await page.screenshot({ path: `${SHOTS}-${map.name}-${who}.png`, clip });
-      }
-    }
-  } finally {
-    await paint(background);
-    await gm.page.evaluate(async () => {
+  for (const map of maps) {
+    await paint(map.color);
+    await gm.page.evaluate(async (darkness) => {
       await canvas.scene.update({
-        'environment.darknessLevel': 0,
-        'environment.globalLight.enabled': true,
+        'environment.darknessLevel': darkness,
+        'environment.globalLight.enabled': false,
       });
-    });
+    }, map.darkness);
+    for (const [who, { page }] of Object.entries({ mj: gm, joueur: player })) {
+      await settled(gm.page, player.page);
+      await page.waitForFunction(() => canvas.ready === true);
+      // Le marqueur de tour est là, et le halo dessous.
+      await page.waitForFunction(
+        (name) => !!canvas.tokens.placeables.find((t: any) => t.name === name).turnMarker,
+        WORLD.character,
+      );
+      await expect.poll(() => halo(page)).toMatchObject({ under: true });
+      const clip = await page.evaluate(async () => {
+        // Deux images : le dessin du changement est à l'écran.
+        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+        const scale = canvas.stage.scale.x;
+        const from = canvas.stage.toGlobal(new PIXI.Point(620, 420));
+        return { x: from.x, y: from.y, width: 760 * scale, height: 260 * scale };
+      });
+      await page.screenshot({ path: `${SHOTS}-${map.name}-${who}.png`, clip });
+    }
   }
 });
 

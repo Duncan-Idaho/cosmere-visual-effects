@@ -1,7 +1,8 @@
-/* global Hooks, game, canvas */
+/* global Hooks, game, canvas, requestAnimationFrame */
 // Module du banc : l'attente du repos (repos.mjs, copie du kit) et la remise à zéro. Les essais se servent des mêmes
-// personnages, dont ils changent les données : la remise à zéro rend aux acteurs, aux jetons et aux réglages l'état
-// relevé à la fin de la mise en place, et supprime les jetons et les acteurs qui n'y étaient pas.
+// personnages, dont ils changent les données : la remise à zéro rend aux acteurs, aux jetons, à la scène et aux
+// réglages l'état relevé à la fin de la mise en place, supprime les jetons et les acteurs qui n'y étaient pas, et
+// recadre la vue de chaque page.
 import { suivreHooks } from './repos.mjs';
 
 const quiet = suivreHooks();
@@ -10,18 +11,28 @@ const ID = 'cve-banc';
 const MODULE = 'cosmere-visual-effects';
 /** Ce qu'un essai change d'un acteur ou d'un jeton gardé. */
 const ACTOR_FIELDS = ['name', 'system', 'flags', 'ownership'];
-const TOKEN_FIELDS = ['x', 'y', 'width', 'height', 'elevation', 'hidden', 'actorLink', 'delta'];
+const TOKEN_FIELDS = [
+  ...['x', 'y', 'width', 'height', 'elevation', 'hidden', 'actorLink', 'delta'],
+  // La vision et l'apparence du jeton.
+  ...['sight', 'texture', 'ring', 'displayBars', 'bar1', 'bar2'],
+];
+/** La vision et l'éclairage de la scène ; le fond est à la scène en 13, à ses niveaux en 14. */
+const SCENE_FIELDS = ['tokenVision', 'environment', 'backgroundColor'];
 
 const moduleSettings = () =>
   [...game.settings.settings.values()].filter((setting) => setting.namespace === MODULE);
 
-const pick = (data, fields) => Object.fromEntries(fields.map((field) => [field, data[field]]));
+const pick = (data, fields) =>
+  Object.fromEntries(
+    fields.filter((field) => data[field] !== undefined).map((field) => [field, data[field]]),
+  );
 
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
 /** Fin de la mise en place (MJ) : le monde de départ, gardé dans un réglage pour survivre aux rechargements. */
 async function remember() {
   await game.settings.set(ID, 'start', {
+    scene: game.scenes.active.toObject(),
     actors: game.actors.map((actor) => actor.toObject()),
     tokens: game.scenes.active.tokens.map((token) => token.toObject()),
     settings: Object.fromEntries(
@@ -38,8 +49,27 @@ async function resetSettings(start) {
   }
 }
 
+async function resetScene(scene, start) {
+  const data = scene.toObject();
+  if (!same(pick(data, SCENE_FIELDS), pick(start, SCENE_FIELDS))) {
+    await scene.update(pick(start, SCENE_FIELDS));
+  }
+  for (const { _id, background } of start.levels ?? []) {
+    const level = scene.levels.get(_id);
+    if (!same(level.toObject().background, background)) await level.update({ background });
+  }
+}
+
+/** Le zoom et la position de départ de la scène, dans cette page (un joueur arrive centré sur son jeton). */
+async function resetView(start) {
+  // Un changement de fond redessine le canevas.
+  while (canvas.loading) await new Promise((resolve) => requestAnimationFrame(resolve));
+  if (canvas.ready) canvas.pan(start.scene.initial);
+}
+
 async function resetWorld(start) {
   const scene = game.scenes.active;
+  await resetScene(scene, start.scene);
   const known = new Set(start.tokens.map((data) => data._id));
   const added = scene.tokens.filter((token) => !known.has(token.id)).map(({ id }) => id);
   if (added.length) await scene.deleteEmbeddedDocuments('Token', added);
@@ -72,6 +102,7 @@ async function remiseAZero() {
   if (game.user.isGM) await resetWorld(start);
   // Un aller-retour au moins : ce que le MJ vient de changer est arrivé dans cette page.
   await quiet.attendre(2_000);
+  await resetView(start);
 }
 
 Hooks.once('init', () => {
