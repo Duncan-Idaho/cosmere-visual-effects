@@ -27,7 +27,7 @@ du travail est dans les issues GitHub.
 | Dépendance | Version | Source |
 | --- | --- | --- |
 | Foundry VTT | 13.351 et 14.371 | code non public : pas de lien |
-| Système `cosmere-rpg` | 3.2.1 (minimum déclaré 3.0.0) | `the-metalworks/cosmere-rpg`, tag `release-3.2.1` |
+| Système `cosmere-rpg` | 3.2.2 (minimum déclaré 3.0.0) | `the-metalworks/cosmere-rpg`, tag `release-3.2.2` |
 | Cosmere Veiled Paths (facultatif) | dernière release | `Duncan-Idaho/cosmere-veiled-paths` |
 
 Lire le code d'une dépendance à son tag (clone en lecture seule hors du dépôt), jamais sa branche principale. Ces
