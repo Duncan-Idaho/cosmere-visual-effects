@@ -1,28 +1,24 @@
 {
   "titre": "Lueur : l'aspect du halo",
   "issue": "https://github.com/Duncan-Idaho/cosmere-visual-effects/issues/6",
-  "changements": "Un halo bleu entoure le jeton de qui a de l'investiture. À juger : sa couleur, sa taille, son intensité, sa lisibilité.",
-  "enPlace": "Scène « Jour » (sol à moitié clair, à moitié sombre) et scène « Nuit ». Aria (au joueur, en combat, avec bague et barres) et Cira ont de l'investiture, Borin n'en a pas ; le Rôdeur est un adversaire qui en a.",
+  "changements": "Halo bien plus discret, de forme un peu resserrée. Deux réglages d'intensité : avec de l'investiture (10 %) et en état Empowered (30 %).",
+  "enPlace": "Scène « Jour » (sol à moitié clair, à moitié sombre) et scène « Nuit ». Aria (au joueur, en combat, avec bague et barres) et Cira ont de l'investiture, Cira est en plus dans l'état Empowered ; Borin n'en a pas ; le Rôdeur est un adversaire qui en a.",
   "points": [
     {
       "geste": "Chez le joueur, regarder la scène « Jour »",
-      "attendu": "Un halo autour d'Aria et de Cira, rien autour de Borin ni du Rôdeur. Sa couleur, sa taille et son intensité vous conviennent, sur le sol clair comme sur le sombre"
-    },
-    {
-      "geste": "Regarder Aria de près, puis la déplacer à la souris",
-      "attendu": "La bague et les barres restent lisibles ; le halo suit le jeton. Le marqueur de tour (le grand dé) cache une bonne partie du halo : dire si cela vous gêne"
+      "attendu": "Un halo léger autour d'Aria, un halo plus marqué autour de Cira, rien autour de Borin ni du Rôdeur"
     },
     {
       "geste": "Chez le MJ, clic droit sur « Nuit » dans la barre des scènes, puis « Activer »",
-      "attendu": "De nuit, le halo ressort assez, sans être gênant ; il n'éclaire pas le sol"
+      "attendu": "De nuit aussi, l'intensité des deux halos vous convient"
     },
     {
-      "geste": "Chez le joueur, ouvrir la fiche d'Aria et mettre son investiture à 0, puis à 1",
-      "attendu": "Le halo d'Aria s'éteint, puis revient"
+      "geste": "Chez le MJ, clic droit sur le jeton de Cira, menu des états, retirer puis remettre « Empowered »",
+      "attendu": "Son halo s'atténue puis redevient plus marqué, chez le MJ et le joueur"
     },
     {
-      "geste": "Chez le MJ, dans « Configurer les paramètres » → « Cosmere Visual Effects », cocher la lueur des adversaires et enregistrer",
-      "attendu": "Le Rôdeur luit à son tour, chez le MJ et le joueur"
+      "geste": "Chez le MJ, dans « Configurer les paramètres » → « Cosmere Visual Effects », changer les deux intensités et enregistrer",
+      "attendu": "Les halos changent aussitôt, sans recharger"
     }
   ]
 }

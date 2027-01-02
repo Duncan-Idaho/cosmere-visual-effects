@@ -148,3 +148,68 @@ test('chaque réglage agit sur son type d’acteur, sans recharger', async ({
   await toggleSetting(gm.page, 'glowCharacters');
   await expectGlowing(pages, [WORLD.character]);
 });
+
+/** L'opacité du halo du personnage, dans la page. */
+const opacity = (page: Page) =>
+  page.evaluate((name) => {
+    const token = canvas.tokens.placeables.find((t: any) => t.name === name);
+    const sprite = token?.getChildByName('cve-halo');
+    return sprite ? Math.round(sprite.alpha * 100) : null;
+  }, WORLD.character);
+
+async function expectOpacity(pages: Page[], percent: number): Promise<void> {
+  for (const page of pages) await expect.poll(() => opacity(page)).toBe(percent);
+}
+
+/** Pose ou retire un état par le menu du jeton (clic droit), à la souris. */
+async function clickStatus(page: Page, status: string): Promise<void> {
+  const point = await page.evaluate((name) => {
+    const token = canvas.tokens.placeables.find((t: any) => t.name === name);
+    const { x, y } = canvas.stage.toGlobal(token.center);
+    return { x, y };
+  }, WORLD.character);
+  await page.mouse.click(point.x, point.y, { button: 'right' });
+  const hud = page.locator('#token-hud');
+  await hud.locator('[data-action="togglePalette"][data-palette="effects"]').click();
+  await hud.locator(`[data-status-id="${status}"]`).click();
+  await page.evaluate(() => canvas.hud.token.close());
+}
+
+/** Saisit une intensité dans « Configurer les paramètres », puis enregistre. */
+async function typeIntensity(page: Page, key: string, value: number): Promise<void> {
+  await page.evaluate(() => game.settings.sheet.render(true));
+  const app = page.locator('#settings-config');
+  await app.locator(`[data-tab="${MODULE_ID}"]`).first().click();
+  const input = app.locator(`range-picker[name="${MODULE_ID}.${key}"] input[type="number"]`);
+  await input.fill(String(value));
+  await input.press('Tab');
+  await app.locator('button[type="submit"]').click();
+  if (process.env.E2E_GENERATION === '14') {
+    const refuse = page.locator('#reload-world-confirm button[data-action="no"]');
+    await refuse.click({ timeout: 3_000 }).catch(() => {});
+  }
+  await page.evaluate(() => game.settings.sheet.close());
+}
+
+test('l’intensité suit l’état Empowered et les deux réglages, sans recharger', async ({
+  gm,
+  player,
+  reglages,
+}) => {
+  const pages = [gm.page, player.page];
+  // Remis à leur valeur de départ après l'essai.
+  await reglages.poser(`${MODULE_ID}.intensityInvested`, 10);
+  await reglages.poser(`${MODULE_ID}.intensityEmpowered`, 30);
+  await expectOpacity(pages, 10);
+
+  await clickStatus(gm.page, 'empowered');
+  await expectOpacity(pages, 30);
+  await snapshot(player.page, 'empowered-joueur');
+  await typeIntensity(gm.page, 'intensityEmpowered', 60);
+  await expectOpacity(pages, 60);
+  await clickStatus(gm.page, 'empowered');
+  await expectOpacity(pages, 10);
+  await typeIntensity(gm.page, 'intensityInvested', 45);
+  await expectOpacity(pages, 45);
+  await snapshot(player.page, 'intensite-joueur');
+});

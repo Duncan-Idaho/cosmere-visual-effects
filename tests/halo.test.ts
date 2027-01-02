@@ -1,7 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import { HALO_SPREAD, haloShape } from '../src/halo/shape';
 
-const token = { width: 100, height: 100, scaleX: 1, scaleY: 1, hidden: false, detected: false };
+const token = {
+  width: 100,
+  height: 100,
+  scaleX: 1,
+  scaleY: 1,
+  hidden: false,
+  detected: false,
+  intensity: 1,
+};
 
 describe('forme du halo', () => {
   it('est centré sur le jeton et le déborde', () => {
@@ -26,6 +34,11 @@ describe('forme du halo', () => {
   it('grandit avec une image agrandie (ou retournée), sans rétrécir sous la case', () => {
     expect(haloShape({ ...token, scaleX: -1.5, scaleY: 1.5 }).width).toBe(150 * HALO_SPREAD);
     expect(haloShape({ ...token, scaleX: 0.5, scaleY: 0.5 }).width).toBe(100 * HALO_SPREAD);
+  });
+
+  it('a l’opacité de son intensité, moitié moins sur un jeton caché', () => {
+    expect(haloShape({ ...token, intensity: 0.3 }).alpha).toBeCloseTo(0.3);
+    expect(haloShape({ ...token, intensity: 0.3, hidden: true }).alpha).toBeCloseTo(0.15);
   });
 
   it('s’estompe sur un jeton caché', () => {

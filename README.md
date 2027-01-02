@@ -10,24 +10,28 @@ powers look like, shown on their token.
 
 ## The glow
 
-A halo surrounds the token of a character as long as they hold Investiture, and goes out when it reaches 0. It is only
+A halo surrounds the token of a character as long as they hold Investiture, and goes out when it reaches 0. It is
+faint, and brighter while the character has the **Empowered** condition. It is only
 drawn: it sheds no light, does not change what anyone can see, and nothing is written to actors, tokens or scenes.
 
-![Four tokens on a light and a dark ground: those holding Investiture are surrounded by a blue halo](docs/img/halo-day.png)
+![Four tokens on a light and a dark ground. The first holds Investiture: a faint halo. The third is Empowered too: a
+brighter one](docs/img/halo-day.png)
 
 It stays visible at night, when the scene itself is dark:
 
-![The same tokens at night: the two halos stand out](docs/img/halo-night.png)
+![The same tokens at night](docs/img/halo-night.png)
 
 ## Settings
 
-Both are world settings, set by the GM in *Configure Settings → Cosmere Visual Effects*. They apply at once, without
+All are world settings, set by the GM in *Configure Settings → Cosmere Visual Effects*. They apply at once, without
 reloading.
 
 | Setting | Default | Effect |
 | --- | --- | --- |
 | Glow on player characters | on | Player characters with Investiture above 0 glow. |
 | Glow on adversaries | off | Adversaries with Investiture above 0 glow. |
+| Glow intensity with Investiture | 10% | Opacity of the halo, from 0 to 100%. |
+| Glow intensity when Empowered | 30% | Opacity of the halo while the actor has the Empowered condition. |
 
 Adversaries often start with full Investiture: turning their glow on tells the players they have powers.
 

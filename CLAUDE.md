@@ -15,6 +15,8 @@ du travail est dans les issues GitHub.
 ## Principe
 
 - Un jeton luit tant que l'investiture de son acteur est au-dessus de 0.
+- Deux intensités réglables (opacité du halo) : avec de l'investiture (10 %) et avec l'état `empowered` (30 %), qui ne
+  fait pas luire sans investiture.
 - Réglages du monde : personnages joueurs activé, adversaires désactivé au départ. L'investiture d'un adversaire est
   souvent pleine d'office : sa lueur dirait aux joueurs qu'il a des pouvoirs.
 - **Affichage seulement** : chaque client dessine ce que son utilisateur doit voir. Rien n'est écrit dans un acteur, un

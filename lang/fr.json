@@ -9,6 +9,14 @@
       "GlowAdversaries": {
         "Name": "Lueur des adversaires",
         "Hint": "Un halo entoure le jeton d’un adversaire dont l’investiture est au-dessus de 0. Les adversaires ont souvent leur investiture pleine d’office : la lueur dit aux joueurs qu’ils ont des pouvoirs."
+      },
+      "IntensityInvested": {
+        "Name": "Intensité de la lueur avec de l’investiture",
+        "Hint": "Opacité du halo, en pour cent, pour un jeton dont l’acteur a de l’investiture."
+      },
+      "IntensityEmpowered": {
+        "Name": "Intensité de la lueur en état Empowered",
+        "Hint": "Opacité du halo, en pour cent, tant que l’acteur est dans l’état Empowered et a de l’investiture."
       }
     }
   }

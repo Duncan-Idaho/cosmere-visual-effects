@@ -1,17 +1,25 @@
 import { MODULE_ID } from './constants';
-import { shouldGlow } from './glow';
+import { glowIntensity, shouldGlow } from './glow';
 import { syncHalo, type GlowingToken } from './halo/draw';
-import { glowSettings, registerSettings } from './settings';
+import { glowIntensities, glowSettings, registerSettings } from './settings';
 import { isVeiled } from './veil';
 
 type ActorToken = GlowingToken & {
-  actor?: { type: string; system: { resources?: { inv?: { value?: number } } } } | null;
+  actor?: {
+    type: string;
+    system: { resources?: { inv?: { value?: number } } };
+    statuses: Set<string>;
+  } | null;
 };
 
 function update(token: unknown): void {
   const { actor } = token as ActorToken;
   const subject = actor && { type: actor.type, investiture: actor.system.resources?.inv?.value };
-  syncHalo(token as ActorToken, shouldGlow(subject, glowSettings(), isVeiled()));
+  syncHalo(
+    token as ActorToken,
+    shouldGlow(subject, glowSettings(), isVeiled()),
+    glowIntensity(!!actor?.statuses.has('empowered'), glowIntensities()),
+  );
 }
 
 function updateAll(): void {

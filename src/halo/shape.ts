@@ -11,6 +11,8 @@ export interface HaloToken {
   hidden: boolean;
   /** Le jeton n'est perçu que par un mode de détection : son image n'est pas montrée. */
   detected: boolean;
+  /** Opacité réglée, de 0 à 1. */
+  intensity: number;
 }
 
 export interface HaloShape {
@@ -30,7 +32,7 @@ export function haloShape(token: HaloToken): HaloShape {
     y: token.height / 2,
     width: token.width * spread(token.scaleX),
     height: token.height * spread(token.scaleY),
-    alpha: token.hidden ? 0.5 : 1,
+    alpha: token.intensity * (token.hidden ? 0.5 : 1),
     visible: !token.detected,
   };
 }
