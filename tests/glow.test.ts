@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { shouldGlow } from '../src/glow';
+import { glowIntensity, shouldGlow } from '../src/glow';
 
 const both = { characters: true, adversaries: true };
 
@@ -32,5 +32,14 @@ describe('quand luire', () => {
     expect(shouldGlow(undefined, both)).toBe(false);
     expect(shouldGlow({ type: 'character', investiture: undefined }, both)).toBe(false);
     expect(shouldGlow({ type: 'autre', investiture: 3 }, both)).toBe(false);
+  });
+});
+
+describe('à quelle intensité', () => {
+  const intensities = { invested: 10, empowered: 30 };
+
+  it('prend le réglage de l’investiture, ou celui d’Empowered', () => {
+    expect(glowIntensity(false, intensities)).toBeCloseTo(0.1);
+    expect(glowIntensity(true, intensities)).toBeCloseTo(0.3);
   });
 });

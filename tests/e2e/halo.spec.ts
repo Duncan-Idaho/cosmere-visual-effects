@@ -18,7 +18,8 @@ const halo = (page: Page) =>
       x: Math.round(center.x),
       y: Math.round(center.y),
       width: Math.round(sprite.width),
-      alpha: sprite.alpha as number,
+      // Arrondi : PIXI garde l'opacité en simple précision.
+      alpha: Math.round(sprite.alpha * 1000) / 1000,
       visible: token.visible && sprite.visible,
       // Dessiné avant ce qui découpe l'image, avant les barres et le marqueur de tour.
       under: ['voidMesh', 'bars', 'turnMarker']
@@ -43,7 +44,7 @@ test('il suit le jeton, chez le MJ et le joueur, et disparaît avec lui', async 
       await expect.poll(() => halo(page)).toMatchObject(expected);
     }
   };
-  await both({ x: 750, y: 550, width: 150, alpha: 1, visible: true, under: true });
+  await both({ x: 750, y: 550, width: 150, alpha: 0.1, visible: true, under: true });
 
   await update(gm.page, { x: 900, y: 300 });
   await both({ x: 950, y: 350, under: true });
@@ -53,10 +54,10 @@ test('il suit le jeton, chez le MJ et le joueur, et disparaît avec lui', async 
   await both({ x: 1000, y: 400, width: 300, visible: true, under: true });
 
   await update(gm.page, { hidden: true });
-  await expect.poll(() => halo(gm.page)).toMatchObject({ alpha: 0.5, visible: true });
+  await expect.poll(() => halo(gm.page)).toMatchObject({ alpha: 0.05, visible: true });
   await expect.poll(() => halo(player.page)).toMatchObject({ visible: false });
   await update(gm.page, { hidden: false });
-  await both({ alpha: 1, visible: true });
+  await both({ alpha: 0.1, visible: true });
 
   await gm.page.evaluate(async (name) => {
     await canvas.scene.tokens.find((t: any) => t.name === name).delete();

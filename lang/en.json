@@ -9,6 +9,14 @@
       "GlowAdversaries": {
         "Name": "Glow on adversaries",
         "Hint": "A halo surrounds the token of an adversary whose Investiture is above 0. Adversaries often start with full Investiture: the glow tells players they have powers."
+      },
+      "IntensityInvested": {
+        "Name": "Glow intensity with Investiture",
+        "Hint": "Opacity of the halo, in percent, for a token whose actor holds Investiture."
+      },
+      "IntensityEmpowered": {
+        "Name": "Glow intensity when Empowered",
+        "Hint": "Opacity of the halo, in percent, while the actor has the Empowered condition and holds Investiture."
       }
     }
   }

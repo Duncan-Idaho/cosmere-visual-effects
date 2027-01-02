@@ -13,14 +13,14 @@ const Z_INDEX = -Infinity;
 const TEXTURE_SIZE = 256;
 /** Rayon de l'image dans le dégradé : un jeton rond s'arrête là. */
 const EDGE = 1 / HALO_SPREAD;
-/** Liseré clair juste hors de l'image, puis bleu soutenu : lisible sur une carte claire comme sur une sombre. */
+/** Liseré clair juste hors de l'image, puis bleu vite éteint. À pleine opacité : l'intensité réglée l'atténue. */
 const STOPS: [number, string][] = [
-  [0, 'rgba(0, 120, 235, 0)'],
-  [EDGE * 0.7, 'rgba(0, 120, 235, 0.15)'],
-  [EDGE, 'rgba(40, 190, 255, 0.8)'],
-  [EDGE + 0.04, 'rgba(215, 250, 255, 1)'],
-  [EDGE + 0.1, 'rgba(40, 190, 255, 0.95)'],
-  [EDGE + 0.19, 'rgba(0, 120, 235, 0.6)'],
+  [0, 'rgba(13, 137, 242, 0)'],
+  [EDGE * 0.773, 'rgba(13, 137, 242, 0.1)'],
+  [EDGE, 'rgba(47, 190, 255, 0.77)'],
+  [EDGE + 0.038, 'rgba(207, 247, 255, 1)'],
+  [EDGE + 0.097, 'rgba(40, 183, 255, 0.75)'],
+  [EDGE + 0.183, 'rgba(0, 120, 235, 0.4)'],
   [1, 'rgba(0, 110, 230, 0)'],
 ];
 
@@ -46,7 +46,7 @@ function haloTexture(): PIXI.Texture {
  * l'éclairage de la scène. Placé avant `voidMesh`, qui efface de l'interface ce que couvre l'image du jeton, il passe
  * derrière elle et sa bague.
  */
-export function syncHalo(token: GlowingToken, glows: boolean): void {
+export function syncHalo(token: GlowingToken, glows: boolean, intensity: number): void {
   let halo = halos.get(token);
   // Foundry détruit les enfants du jeton quand il le redessine.
   if (halo?.destroyed) halo = undefined;
@@ -74,6 +74,7 @@ export function syncHalo(token: GlowingToken, glows: boolean): void {
     scaleY,
     hidden: token.document.hidden,
     detected: !!token.detectionFilter,
+    intensity,
   });
   halo.position.set(shape.x, shape.y);
   halo.width = shape.width;

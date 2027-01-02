@@ -15,6 +15,7 @@ const FIGURES = [
 export async function showcase({ playerName, name = 'Jour', darkness = 0, actors }) {
   const player = game.users.getName(playerName);
   const { OWNER } = CONST.DOCUMENT_OWNERSHIP_LEVELS;
+  const created = !actors;
   actors ??= await Actor.create(
     FIGURES.map(([figure, type, value, , , image]) => ({
       name: figure,
@@ -24,6 +25,7 @@ export async function showcase({ playerName, name = 'Jour', darkness = 0, actors
       system: { resources: { inv: { value, max: { override: 3, useOverride: true } } } },
     })),
   );
+  if (created) await actors[2].toggleStatusEffect('empowered', { active: true });
   if (!player.character) await player.update({ character: actors[0].id });
   const scene = await Scene.create({
     name,

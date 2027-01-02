@@ -22,3 +22,14 @@ export function shouldGlow(
   if (actor.type === 'adversary') return settings.adversaries;
   return false;
 }
+
+/** Les intensités réglables, en pourcentage de l'opacité du halo. */
+export interface GlowIntensities {
+  invested: number;
+  empowered: number;
+}
+
+/** Opacité du halo d'un jeton qui luit, de 0 à 1 ; `empowered` : son acteur est dans cet état. */
+export function glowIntensity(empowered: boolean, intensities: GlowIntensities): number {
+  return (empowered ? intensities.empowered : intensities.invested) / 100;
+}

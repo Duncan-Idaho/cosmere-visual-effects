@@ -22,6 +22,8 @@ async function capture(page: Page, path: string): Promise<void> {
   });
   const clip = await page.evaluate(async () => {
     canvas.tokens.releaseAll();
+    // Les icônes d'état sont celles du système : elles n'entrent pas dans les captures.
+    for (const token of canvas.tokens.placeables) token.effects.visible = false;
     await canvas.animatePan({ x: 500, y: 300, scale: 1, duration: 0 });
     await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
     const from = canvas.stage.toGlobal(new PIXI.Point(50, 190));
